@@ -1,0 +1,47 @@
+# Shared settings. Every model config inherits this file, so all models get the SAME
+# data, augmentation, loss, optimizer, schedule, epoch budget and seed (DECISIONS.md, point 4).
+# Override anything from the CLI:  python -m src.train --config configs/unet.yaml --set optim.lr=5e-4 seed=1
+
+seed: 42
+
+data:
+  raw_root: .                # folder that contains train/{img,label} and val/{img,label}
+  cache_dir: cache           # written by scripts/prepare_data.py (decoded labels, uint8 arrays)
+  splits_dir: splits         # train.txt (2675) / tune.txt (300) — committed, everyone uses the same split
+  height: 96
+  width: 256
+  num_workers: 0             # data lives in RAM and augmentation runs on the GPU, so 0 is fastest
+
+augment:                     # applied identically to every model, on the GPU, per batch
+  hflip: 0.5
+  scale: [0.75, 1.5]         # random zoom; zoom-out padding is labelled ignore (255)
+  brightness: 0.3
+  contrast: 0.3
+  saturation: 0.3
+
+loss:
+  ignore_index: 255
+  ce_weight: 1.0
+  dice_weight: 0.5
+  class_weighting: sqrt_median_freq   # none | median_freq | sqrt_median_freq | enet
+  max_class_weight: 10.0
+
+optim:
+  lr: 1.0e-3                 # tuned per model on the tune split (see each model config)
+  weight_decay: 0.01         # not applied to norms, biases, positional embeddings
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+
+sched:
+  warmup_epochs: 10          # linear warm-up, then cosine decay to min_lr (per iteration)
+  min_lr: 1.0e-6
+
+train:
+  epochs: 300
+  batch_size: 16
+  amp: auto                  # auto (bf16 if supported, else fp16) | bf16 | fp16 | off
+  eval_every: 1              # tune-split evaluation (300 images, ~1 s)
+  out_dir: runs
+  channels_last: false
+  compile: false             # torch.compile; leave off on Windows
+  log_every: 50              # iterations between console prints

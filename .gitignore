@@ -1,0 +1,20 @@
+# raw data and derived arrays (share via Drive / copy, never commit)
+/train/
+/val/
+/cache/
+
+# training outputs (checkpoints are large); results/ tables and figures ARE committed
+/runs/
+*.pt
+*.pth
+
+# environments / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.tmp

@@ -1,0 +1,18 @@
+# Model B — hierarchical SegFormer-style transformer (Lesson 5), written from scratch.
+# Overlapping conv patch embeddings, hand-written multi-head self-attention with spatial
+# reduction, Mix-FFN, all-MLP decoder. Stage resolutions on 96x256: 24x64, 12x32, 6x16, 3x8.
+_base_: base.yaml
+
+model:
+  name: segformer
+  embed_dims: [64, 128, 256, 384]
+  num_heads: [1, 2, 4, 6]      # head dim 64
+  depths: [2, 2, 2, 2]
+  sr_ratios: [4, 2, 1, 1]      # key/value spatial reduction per stage (stage-1 keys: 6x16 tokens)
+  mlp_ratio: 4
+  decoder_dim: 256
+  drop_path: 0.1
+  dropout: 0.1                 # before the classifier
+
+optim:
+  lr: 6.0e-4                   # sweep {3e-4, 6e-4, 1e-3} on the tune split

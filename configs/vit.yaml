@@ -1,0 +1,18 @@
+# Ablation B' — plain ViT (single scale, no convolutional inductive bias in the encoder).
+# Non-overlapping 8x8 patches -> 12x32 = 384 tokens, learned positional embeddings,
+# hand-written attention, small conv head + bilinear upsampling (x8).
+_base_: base.yaml
+
+model:
+  name: vit
+  patch_size: 8
+  embed_dim: 256
+  depth: 8
+  num_heads: 8
+  mlp_ratio: 4
+  drop_path: 0.1
+  head_dim: 256
+  dropout: 0.1
+
+optim:
+  lr: 5.0e-4                   # sweep {2e-4, 5e-4, 1e-3} on the tune split

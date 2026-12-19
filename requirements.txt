@@ -1,0 +1,8 @@
+# Install PyTorch FIRST, matching the GPU machine's CUDA version (see https://pytorch.org/get-started/locally/), e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.3
+numpy>=1.24
+pillow>=10.0
+pyyaml>=6.0
+matplotlib>=3.7
+pytest>=7.0

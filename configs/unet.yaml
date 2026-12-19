@@ -1,0 +1,12 @@
+# Model A — U-Net (CNN, Lesson 3). ~7.8M parameters.
+_base_: base.yaml
+
+model:
+  name: unet
+  base_ch: 32                # channels 32-64-128-256-512
+  depth: 4                   # 4 down-samplings: 96x256 -> 6x16 bottleneck
+  up_mode: transpose         # transpose | bilinear
+  dropout: 0.0
+
+optim:
+  lr: 1.0e-3                 # sweep {3e-4, 1e-3, 2e-3} on the tune split
